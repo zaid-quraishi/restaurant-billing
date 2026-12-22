@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DB_HOST: 127.0.0.1
+  DB_PORT: 5432
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    services:
+      # Same engine and version as production.
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: billing
+          POSTGRES_PASSWORD: billing
+          POSTGRES_DB: billing_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U billing"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, gd, intl, bcmath
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install PHP packages
+        run: |
+          cp .env.example .env
+          composer install --prefer-dist --no-progress --no-interaction
+          php artisan key:generate
+
+      - name: Install JS packages and build assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Lint
+        run: |
+          vendor/bin/pint --test
+          npx biome ci --diagnostic-level=error .
+
+      - name: Audit dependencies
+        run: |
+          composer audit
+          npm audit
+
+      - name: PHP tests
+        run: php artisan test
+
+      - name: Browser tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan the history for secrets
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact --verbose

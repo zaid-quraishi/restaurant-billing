@@ -1,0 +1,82 @@
+name: restaurant-billing
+
+x-app: &app
+  image: restaurant-billing-app
+  env_file: .env
+  environment: &app-env
+    DB_HOST: db
+    DB_PORT: 5432
+  volumes:
+    - uploads:/var/www/html/storage/app/public
+  restart: unless-stopped
+
+services:
+  app:
+    <<: *app
+    build:
+      context: .
+      target: app
+    ports:
+      - "127.0.0.1:8052:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    <<: *app
+    command: ["php", "artisan", "queue:work", "--tries=3"]
+    environment:
+      <<: *app-env
+      AUTORUN_ENABLED: "false"
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_healthy
+
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      <<: *app-env
+      AUTORUN_ENABLED: "false"
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_healthy
+
+  tests:
+    profiles: [tests]
+    build:
+      context: .
+      target: tests
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      AUTORUN_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5452:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./docker/create-test-database.sql:/docker-entrypoint-initdb.d/create-test-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db:
+  uploads:
