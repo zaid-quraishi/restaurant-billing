@@ -1,0 +1,37 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "files": {
+        "includes": ["resources/js/**", "tests/e2e/**", "playwright.config.ts", "vite.config.js"]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 110
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single"
+        }
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "preset": "recommended",
+            "suspicious": {
+                "noArrayIndexKey": "off",
+                "noExplicitAny": "off"
+            },
+            "correctness": {
+                "useExhaustiveDependencies": "off"
+            },
+            "a11y": {
+                "noLabelWithoutControl": "warn",
+                "noSvgWithoutTitle": "warn",
+                "noStaticElementInteractions": "warn",
+                "useKeyWithClickEvents": "warn",
+                "useSemanticElements": "warn"
+            }
+        }
+    }
+}

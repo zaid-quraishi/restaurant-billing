@@ -1,0 +1,27 @@
+{
+    "categories": [
+        {
+            "name": "Sample Starters",
+            "items": [
+                {
+                    "name": "Paneer Tikka",
+                    "price": 180,
+                    "is_veg": true,
+                    "variations": [
+                        { "name": "Half", "price": 180 },
+                        { "name": "Full", "price": 300 }
+                    ]
+                },
+                { "name": "Chicken 65", "price": 260, "is_veg": false }
+            ]
+        },
+        {
+            "name": "Sample Mains",
+            "items": [
+                { "name": "Palak Paneer", "price": 240, "is_veg": true },
+                { "name": "Fish Curry", "price": 320, "is_veg": false },
+                { "name": "Jeera Rice", "price": 120, "is_veg": true }
+            ]
+        }
+    ]
+}

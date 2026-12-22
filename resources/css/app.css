@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../js/**/*.{js,jsx}';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Karla', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
+
+    /* Saffron — warm, appetizing, tandoori */
+    --color-brand-50: #fff7ed;
+    --color-brand-100: #ffedd4;
+    --color-brand-200: #fed7aa;
+    --color-brand-300: #fdba74;
+    --color-brand-400: #fb923c;
+    --color-brand-500: #ef6c1a;
+    --color-brand-600: #db5a12;
+    --color-brand-700: #b64410;
+    --color-brand-800: #923714;
+    --color-brand-900: #782f14;
+
+    /* Warm neutrals (stone-ish, but our own so screens share them) */
+    --color-cream: #fdf8f2;
+    --color-ink: #1c1714;
+    --color-surface: #ffffff;   /* raised cards / panels */
+    --color-line: #efe7dc;      /* warm hairline, softer than stone-200 */
+
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+
+    /* Soft UI Evolution — layered, warm-tinted elevation. Depth without heaviness. */
+    --shadow-soft: 0 1px 2px rgb(28 23 20 / 0.04), 0 2px 6px rgb(28 23 20 / 0.05);
+    --shadow-card: 0 1px 3px rgb(28 23 20 / 0.05), 0 6px 16px -4px rgb(28 23 20 / 0.08);
+    --shadow-panel: 0 2px 8px rgb(28 23 20 / 0.05), 0 14px 34px -10px rgb(28 23 20 / 0.10);
+    --shadow-float: 0 10px 26px -8px rgb(28 23 20 / 0.16), 0 24px 52px -14px rgb(28 23 20 / 0.20);
+    --shadow-brand: 0 4px 14px -3px rgb(239 108 26 / 0.40);
+}
+
+@layer base {
+    html, body {
+        background-color: var(--color-cream);
+        color: var(--color-ink);
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;   /* no pull-to-refresh / scroll-chaining bounce */
+    }
+    /* Tailwind v4 dropped the default button cursor — restore it. */
+    button:not(:disabled), [role='button']:not([aria-disabled='true']) { cursor: pointer; }
+
+    /* Kill the 300ms tap delay on everything interactive. */
+    button, [role='button'], a[href], label, summary, input, select, textarea { touch-action: manipulation; }
+
+    /* Universal tap feedback — every tappable element presses in while held.
+       Elements with their own active:scale-* utility keep theirs (utilities win);
+       everything else gets this consistent baseline. */
+    button:not(:disabled):active,
+    [role='button']:not([aria-disabled='true']):active,
+    a[href]:active,
+    label:active,
+    summary:active {
+        transform: scale(.96);
+        filter: brightness(.96);
+    }
+    /* Prices and figures align cleanly */
+    .tnum { font-variant-numeric: tabular-nums; }
+    /* Hide scrollbars on the touch rails */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Respect users who ask for less motion */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: .001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: .001ms !important;
+        }
+    }
+}
+
+@layer utilities {
+    @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    .animate-pop { animation: pop-in .22s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .animate-sheet { animation: sheet-up .28s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fade { animation: fade-in .2s ease-out both; }
+
+    /* Warm saffron mark used on every screen's logo tile */
+    .brand-mark { background-image: linear-gradient(140deg, var(--color-brand-400), var(--color-brand-600)); }
+    /* Faint appetite-warm wash behind the menu / boards */
+    .bg-warm { background-image: radial-gradient(120% 120% at 100% 0%, #fffaf4 0%, var(--color-cream) 55%); }
+
+    /* Interactive lift — cards rise a touch on hover, settle on press. 200ms, transform+shadow only. */
+    .lift { transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s cubic-bezier(.2,.8,.2,1); }
+    .lift:hover { transform: translateY(-2px); box-shadow: 0 2px 8px rgb(28 23 20 / 0.05), 0 14px 34px -10px rgb(28 23 20 / 0.10); }
+    .lift:active { transform: translateY(0) scale(.98); }
+}

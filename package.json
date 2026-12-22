@@ -1,0 +1,31 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "e2e": "playwright test",
+        "lint": "biome check .",
+        "lint:fix": "biome check --write ."
+    },
+    "devDependencies": {
+        "@axe-core/playwright": "^4.12.1",
+        "@biomejs/biome": "^2.5.5",
+        "@playwright/test": "^1.61.1",
+        "@tailwindcss/vite": "^4.3.2",
+        "laravel-vite-plugin": "^3.1",
+        "tailwindcss": "^4.3.2",
+        "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "@vitejs/plugin-react": "^6.0.3",
+        "lucide-react": "^1.23.0",
+        "qrcode": "^1.5.4",
+        "react": "^19.2.7",
+        "react-dom": "^19.2.7"
+    },
+    "name": "restaurant-billing",
+    "author": "Zaid Quraishi",
+    "license": "UNLICENSED"
+}

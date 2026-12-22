@@ -1,0 +1,492 @@
+[
+  {
+    "file": "paneer-tikka.jpg",
+    "tokens": [
+      "paneer",
+      "tikka"
+    ]
+  },
+  {
+    "file": "veg-manchurian.jpg",
+    "tokens": [
+      "veg",
+      "manchurian"
+    ]
+  },
+  {
+    "file": "chicken-65.jpg",
+    "tokens": [
+      "chicken",
+      "65"
+    ]
+  },
+  {
+    "file": "dal-makhani.jpg",
+    "tokens": [
+      "dal",
+      "makhani"
+    ]
+  },
+  {
+    "file": "butter-chicken.jpg",
+    "tokens": [
+      "butter",
+      "chicken"
+    ]
+  },
+  {
+    "file": "veg-biryani.jpg",
+    "tokens": [
+      "veg",
+      "biryani"
+    ]
+  },
+  {
+    "file": "butter-naan.jpg",
+    "tokens": [
+      "butter",
+      "naan"
+    ]
+  },
+  {
+    "file": "garlic-naan.jpg",
+    "tokens": [
+      "garlic",
+      "naan"
+    ]
+  },
+  {
+    "file": "tandoori-roti.jpg",
+    "tokens": [
+      "tandoori",
+      "roti"
+    ]
+  },
+  {
+    "file": "masala-chai.jpg",
+    "tokens": [
+      "masala",
+      "chai"
+    ]
+  },
+  {
+    "file": "sweet-lassi.jpg",
+    "tokens": [
+      "sweet",
+      "lassi"
+    ]
+  },
+  {
+    "file": "fresh-lime-soda.jpg",
+    "tokens": [
+      "fresh",
+      "lime",
+      "soda"
+    ]
+  },
+  {
+    "file": "paneer-butter-masala.jpg",
+    "tokens": [
+      "paneer",
+      "butter",
+      "masala"
+    ]
+  },
+  {
+    "file": "palak-paneer.jpg",
+    "tokens": [
+      "palak",
+      "paneer"
+    ]
+  },
+  {
+    "file": "shahi-paneer.jpg",
+    "tokens": [
+      "shahi",
+      "paneer"
+    ]
+  },
+  {
+    "file": "chana-masala.jpg",
+    "tokens": [
+      "chana",
+      "masala"
+    ]
+  },
+  {
+    "file": "chana-masala.jpg",
+    "tokens": [
+      "chole"
+    ]
+  },
+  {
+    "file": "rajma.jpg",
+    "tokens": [
+      "rajma"
+    ]
+  },
+  {
+    "file": "aloo-gobi.jpg",
+    "tokens": [
+      "aloo",
+      "gobi"
+    ]
+  },
+  {
+    "file": "malai-kofta.jpg",
+    "tokens": [
+      "malai",
+      "kofta"
+    ]
+  },
+  {
+    "file": "kadai-paneer.jpg",
+    "tokens": [
+      "kadai",
+      "paneer"
+    ]
+  },
+  {
+    "file": "veg-pulao.jpg",
+    "tokens": [
+      "veg",
+      "pulao"
+    ]
+  },
+  {
+    "file": "jeera-rice.jpg",
+    "tokens": [
+      "jeera",
+      "rice"
+    ]
+  },
+  {
+    "file": "naan.jpg",
+    "tokens": [
+      "naan"
+    ]
+  },
+  {
+    "file": "roti.jpg",
+    "tokens": [
+      "roti"
+    ]
+  },
+  {
+    "file": "roti.jpg",
+    "tokens": [
+      "chapati"
+    ]
+  },
+  {
+    "file": "roti.jpg",
+    "tokens": [
+      "butter",
+      "roti"
+    ]
+  },
+  {
+    "file": "laccha-paratha.jpg",
+    "tokens": [
+      "laccha",
+      "paratha"
+    ]
+  },
+  {
+    "file": "aloo-paratha.jpg",
+    "tokens": [
+      "aloo",
+      "paratha"
+    ]
+  },
+  {
+    "file": "pakora.jpg",
+    "tokens": [
+      "pakora"
+    ]
+  },
+  {
+    "file": "aloo-tikki.jpg",
+    "tokens": [
+      "aloo",
+      "tikki"
+    ]
+  },
+  {
+    "file": "pav-bhaji.jpg",
+    "tokens": [
+      "pav",
+      "bhaji"
+    ]
+  },
+  {
+    "file": "vada-pav.jpg",
+    "tokens": [
+      "vada",
+      "pav"
+    ]
+  },
+  {
+    "file": "misal-pav.jpg",
+    "tokens": [
+      "misal",
+      "pav"
+    ]
+  },
+  {
+    "file": "masala-dosa.jpg",
+    "tokens": [
+      "masala",
+      "dosa"
+    ]
+  },
+  {
+    "file": "idli.jpg",
+    "tokens": [
+      "idli"
+    ]
+  },
+  {
+    "file": "medu-vada.jpg",
+    "tokens": [
+      "medu",
+      "vada"
+    ]
+  },
+  {
+    "file": "uttapam.jpg",
+    "tokens": [
+      "uttapam"
+    ]
+  },
+  {
+    "file": "chicken-tikka.jpg",
+    "tokens": [
+      "chicken",
+      "tikka"
+    ]
+  },
+  {
+    "file": "tandoori-chicken.jpg",
+    "tokens": [
+      "tandoori",
+      "chicken"
+    ]
+  },
+  {
+    "file": "chicken-biryani.jpg",
+    "tokens": [
+      "chicken",
+      "biryani"
+    ]
+  },
+  {
+    "file": "mutton-biryani.jpg",
+    "tokens": [
+      "mutton",
+      "biryani"
+    ]
+  },
+  {
+    "file": "fish-curry.jpg",
+    "tokens": [
+      "fish",
+      "curry"
+    ]
+  },
+  {
+    "file": "egg-curry.jpg",
+    "tokens": [
+      "egg",
+      "curry"
+    ]
+  },
+  {
+    "file": "rogan-josh.jpg",
+    "tokens": [
+      "rogan",
+      "josh"
+    ]
+  },
+  {
+    "file": "gulab-jamun.jpg",
+    "tokens": [
+      "gulab",
+      "jamun"
+    ]
+  },
+  {
+    "file": "rasgulla.jpg",
+    "tokens": [
+      "rasgulla"
+    ]
+  },
+  {
+    "file": "jalebi.jpg",
+    "tokens": [
+      "jalebi"
+    ]
+  },
+  {
+    "file": "gajar-halwa.jpg",
+    "tokens": [
+      "gajar",
+      "halwa"
+    ]
+  },
+  {
+    "file": "kheer.jpg",
+    "tokens": [
+      "kheer"
+    ]
+  },
+  {
+    "file": "rasmalai.jpg",
+    "tokens": [
+      "rasmalai"
+    ]
+  },
+  {
+    "file": "mango-lassi.jpg",
+    "tokens": [
+      "mango",
+      "lassi"
+    ]
+  },
+  {
+    "file": "cold-coffee.jpg",
+    "tokens": [
+      "cold",
+      "coffee"
+    ]
+  },
+  {
+    "file": "filter-coffee.jpg",
+    "tokens": [
+      "filter",
+      "coffee"
+    ]
+  },
+  {
+    "file": "thali.jpg",
+    "tokens": [
+      "thali"
+    ]
+  },
+  {
+    "file": "raita.jpg",
+    "tokens": [
+      "raita"
+    ]
+  },
+  {
+    "file": "papad.jpg",
+    "tokens": [
+      "papad"
+    ]
+  },
+  {
+    "file": "paneer-bhurji.jpg",
+    "tokens": [
+      "paneer",
+      "bhurji"
+    ]
+  },
+  {
+    "file": "matar-paneer.jpg",
+    "tokens": [
+      "matar",
+      "paneer"
+    ]
+  },
+  {
+    "file": "dum-aloo.jpg",
+    "tokens": [
+      "dum",
+      "aloo"
+    ]
+  },
+  {
+    "file": "bhindi-masala.jpg",
+    "tokens": [
+      "bhindi",
+      "masala"
+    ]
+  },
+  {
+    "file": "baingan-bharta-2.jpg",
+    "tokens": [
+      "baingan",
+      "bharta"
+    ]
+  },
+  {
+    "file": "chicken-curry.jpg",
+    "tokens": [
+      "chicken",
+      "curry"
+    ]
+  },
+  {
+    "file": "mutton-curry.jpg",
+    "tokens": [
+      "mutton",
+      "curry"
+    ]
+  },
+  {
+    "file": "fish-fry.jpg",
+    "tokens": [
+      "fish",
+      "fry"
+    ]
+  },
+  {
+    "file": "chicken-tikka-masala.jpg",
+    "tokens": [
+      "chicken",
+      "tikka",
+      "masala"
+    ]
+  },
+  {
+    "file": "paneer-tikka-masala.jpg",
+    "tokens": [
+      "paneer",
+      "tikka",
+      "masala"
+    ]
+  },
+  {
+    "file": "seekh-kebab.jpg",
+    "tokens": [
+      "seekh",
+      "kebab"
+    ]
+  },
+  {
+    "file": "pani-puri.jpg",
+    "tokens": [
+      "pani",
+      "puri"
+    ]
+  },
+  {
+    "file": "sambar.jpg",
+    "tokens": [
+      "sambar"
+    ]
+  },
+  {
+    "file": "kulfi.jpg",
+    "tokens": [
+      "kulfi"
+    ]
+  },
+  {
+    "file": "falooda.jpg",
+    "tokens": [
+      "falooda"
+    ]
+  }
+]
