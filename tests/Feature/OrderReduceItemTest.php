@@ -4,12 +4,16 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Ingredient;
+use App\Models\Kot;
 use App\Models\MenuItem;
 use App\Models\Order;
 use App\Models\RecipeItem;
 use App\Models\User;
+use Filament\Facades\Filament;
+use Filament\Livewire\DatabaseNotifications;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 // Taking single units off a fired line.
@@ -115,5 +119,44 @@ class OrderReduceItemTest extends TestCase
 
         $this->assertDatabaseHas('order_items', ['id' => $lineId, 'qty' => 3]);
         $this->assertEqualsWithDelta(94.0, $this->stockFor($item), 0.001);
+    }
+
+    /** A cashier fires five units, then takes two of them off. */
+    private function reducedOrder(): array
+    {
+        $item = $this->seedMenuItem();
+        $this->actingAsRole('cashier');
+        $order = $this->postJson('/api/orders', [
+            'uuid' => (string) Str::uuid(),
+            'type' => 'dine_in',
+            'payment_mode' => null,
+            'items' => [['menu_item_id' => $item->id, 'qty' => 5]],
+        ])->assertStatus(201)->json();
+        $this->postJson("/api/orders/{$order['id']}/items/{$order['items'][0]['id']}/reduce", ['qty' => 2])->assertOk();
+
+        return $order;
+    }
+
+    // A saved notification is not enough: the panel's bell lists only rows in its own format.
+    public function test_the_owner_sees_the_removal_in_the_bell(): void
+    {
+        $owner = User::factory()->create(['role' => 'owner']);
+        $order = $this->reducedOrder();
+
+        $this->actingAs($owner);
+        Filament::setCurrentPanel('admin');
+        $bell = Livewire::test(DatabaseNotifications::class);
+        $this->assertSame(1, $bell->instance()->getUnreadNotificationsCount());
+        $bell->set('isOpen', true)->assertSee('removed from bill')->assertSee("/admin/orders/{$order['id']}");
+    }
+
+    public function test_a_reprinted_ticket_leaves_out_what_was_removed(): void
+    {
+        $this->reducedOrder();
+        $kot = Kot::sole();
+
+        $this->get("/kots/{$kot->id}")->assertOk()->assertSee('3 items');
+        $this->postJson("/api/kots/{$kot->id}/cancel")->assertOk();
+        $this->get("/kots/{$kot->id}")->assertOk()->assertSee('5 items');
     }
 }

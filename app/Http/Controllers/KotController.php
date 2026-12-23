@@ -19,13 +19,15 @@ class KotController extends Controller
     public function showKot(Kot $kot)
     {
         $kot->load(['order.table', 'items']);
+        $cancelled = $kot->status === 'cancelled';
 
         return view('kot', [
             'order' => $kot->order,
-            'items' => $kot->items,
+            // A reprint shows what is still wanted; a cancellation slip shows everything.
+            'items' => $cancelled ? $kot->items : $kot->items->whereNull('cancelled_at'),
             'seq' => $kot->seq,
             'course' => $kot->course,
-            'cancelled' => $kot->status === 'cancelled',
+            'cancelled' => $cancelled,
         ]);
     }
 }

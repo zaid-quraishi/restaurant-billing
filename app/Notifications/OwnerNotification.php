@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\User;
+use Filament\Actions\Action;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -97,7 +98,10 @@ abstract class OwnerNotification extends Notification implements ShouldQueue
             'title' => $this->title(),
             'body' => $this->body(),
             'url' => $this->url(),
-            // Filament's bell reads these two directly.
+            // Filament's bell lists only rows marked as its own, and reads the keys below.
+            'format' => 'filament',
+            'duration' => 'persistent',
+            'actions' => $this->url() ? [Action::make('open')->label('Open')->url($this->url())->toArray()] : [],
             'icon' => $this->category()->isCritical() ? 'heroicon-o-exclamation-triangle' : 'heroicon-o-bell',
             'color' => $this->category()->isCritical() ? 'danger' : 'info',
         ];
